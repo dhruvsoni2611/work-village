@@ -49,6 +49,12 @@ import PaymentSuccess from './components/PaymentSuccess'
 import MigrationBanner from './components/MigrationBanner'
 import BillingDashboard from './components/BillingDashboard'
 import { subscriptionAPI } from './services/subscription'
+// Task Manager Components
+import TaskManagerLogin from './pages/TaskManager/TaskManagerLogin'
+import TaskManagerDashboard from './pages/EmployeeManagement/Dashboard'
+import TaskManagerEmployees from './pages/EmployeeManagement/EmployeeList'
+import TaskManagerTasks from './pages/EmployeeManagement/TaskBoard'
+import TaskManagerProtectedRoute from './components/TaskManagerProtectedRoute'
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated, user, loading } = useAuth()
@@ -333,6 +339,47 @@ function AppContent() {
             <AdminProtectedRoute>
               <AdminDashboard />
             </AdminProtectedRoute>
+          } 
+        />
+        {/* Task Manager Routes */}
+        <Route 
+          path="/task-manager-login" 
+          element={
+            <ProtectedRoute>
+              <TaskManagerLogin />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/task-manager" 
+          element={
+            <TaskManagerProtectedRoute>
+              <TaskManagerDashboard />
+            </TaskManagerProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/task-manager/dashboard" 
+          element={
+            <TaskManagerProtectedRoute>
+              <TaskManagerDashboard />
+            </TaskManagerProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/task-manager/employees" 
+          element={
+            <TaskManagerProtectedRoute>
+              <TaskManagerEmployees />
+            </TaskManagerProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/task-manager/tasks" 
+          element={
+            <TaskManagerProtectedRoute>
+              <TaskManagerTasks />
+            </TaskManagerProtectedRoute>
           } 
         />
       </Routes>

@@ -30,7 +30,11 @@ import {
   Lightbulb,
   Pen,
   TrendingUp,
-  Shield
+  Shield,
+  CheckSquare,
+  Users,
+  ClipboardList,
+  LayoutDashboard
 } from 'lucide-react'
 
 const SideNavbar = () => {
@@ -160,6 +164,28 @@ const SideNavbar = () => {
       name: 'Leads',
       href: '/leads',
       icon: UserPlus
+    },
+    {
+      name: 'Task Manager',
+      icon: CheckSquare,
+      hasSubmenu: true,
+      submenu: [
+        {
+          name: 'Dashboard',
+          href: '/task-manager',
+          icon: LayoutDashboard
+        },
+        {
+          name: 'Employees',
+          href: '/task-manager/employees',
+          icon: Users
+        },
+        {
+          name: 'Tasks',
+          href: '/task-manager/tasks',
+          icon: ClipboardList
+        }
+      ]
     }
   ]
 
